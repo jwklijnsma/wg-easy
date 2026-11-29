@@ -1,20 +1,39 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":dependencyDashboard"],
-  "labels": ["dependencies"],
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard"
+  ],
+  "labels": [
+    "dependencies"
+  ],
   "prHourlyLimit": 4,
   "prConcurrentLimit": 10,
   "packageRules": [
     {
       "description": "The docs site (requirements-docs.txt)",
-      "matchFileNames": ["requirements-docs.txt"],
+      "matchFileNames": [
+        "requirements-docs.txt"
+      ],
       "commitMessageTopic": "docs dependency {{depName}}"
     },
     {
       "description": "GitHub Actions: one PR for all minor and patch bumps",
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "groupName": "GitHub Actions"
+    },
+    {
+      "description": "eslint-config-athom v4 only supports eslint 8 (peer >=8.57.1 <9), but this repo is on eslint 10. Stay on the current major until the lint setup moves to eslint flat config.",
+      "matchPackageNames": [
+        "eslint-config-athom"
+      ],
+      "allowedVersions": "<4"
     }
   ]
 }

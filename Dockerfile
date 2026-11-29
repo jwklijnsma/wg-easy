@@ -5,7 +5,7 @@
 #WORKDIR /
 #RUN git clone https://github.com/wg-easy/wg-easy
 
-FROM docker.io/library/node:18-alpine AS build_node_modules
+FROM docker.io/library/node:26-alpine AS build_node_modules
 LABEL maintainer="janwiebe@janwiebe.eu"
 
 # Copy Web UI
@@ -15,7 +15,7 @@ WORKDIR /app
 RUN npm install
 RUN npm ci --production
 
-FROM ubuntu:22.04
+FROM ubuntu:26.04
 LABEL maintainer="janwiebe@janwiebe.eu"
 
 # Install necessary packages

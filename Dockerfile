@@ -15,7 +15,7 @@ WORKDIR /app
 RUN npm install
 RUN npm ci --production
 
-FROM ubuntu:22.04
+FROM ubuntu:26.04
 LABEL maintainer="janwiebe@janwiebe.eu"
 
 # Install necessary packages
